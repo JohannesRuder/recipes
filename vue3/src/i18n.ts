@@ -6,7 +6,7 @@ import type {
 } from 'vue-i18n'
 
 import {createI18n} from "vue-i18n";
-import en from "../../vue3/src/locales/en.json";
+import en from "@/locales/en.json";
 import {TANDOOR_PLUGINS} from "@/types/Plugins.ts";
 
 /**
