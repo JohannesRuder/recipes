@@ -2,6 +2,18 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Create Virtualenv (.venv)",
+      "type": "shell",
+      "command": "python -m venv .venv",
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "Install Python requirements",
+      "type": "shell",
+      "command": ".venv\\Scripts\\Activate.ps1; python -m pip install --upgrade pip; python -m pip install -r requirements.txt",
+      "presentation": { "panel": "dedicated" }
+    },
+    {
       "label": "Run Migrations",
       "type": "shell",
       "command": "python3 manage.py migrate"
@@ -21,6 +33,13 @@
       "type": "shell", 
       "dependsOn": ["Setup Dev Server"],
       "command": "DEBUG=1 python3 manage.py runserver"
+    },
+    {
+      "label": "Run Dev Server (PowerShell)",
+      "type": "shell",
+      "dependsOn": ["Setup Dev Server"],
+      "command": "$env:DEBUG=1; python manage.py runserver 0.0.0.0:8000",
+      "presentation": { "panel": "dedicated" }
     },
     {
       "label": "Yarn Install",
@@ -46,6 +65,18 @@
       "options": {
         "cwd": "${workspaceFolder}/vue3"
       }
+    },
+    {
+      "label": "Docker Compose Up (dev)",
+      "type": "shell",
+      "command": "docker compose -f docker-compose.dev.yml up --build",
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "Docker Compose Down (dev)",
+      "type": "shell",
+      "command": "docker compose -f docker-compose.dev.yml down -v",
+      "presentation": { "panel": "dedicated" }
     },
     {
       "label": "Yarn Build",

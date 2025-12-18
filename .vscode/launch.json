@@ -9,9 +9,10 @@
         "type": "debugpy",
         "request": "launch",
         "program": "${workspaceFolder}/manage.py",
-        "args": ["runserver"],
+        "args": ["runserver", "0.0.0.0:8000"],
         "django": true,
-        "justMyCode": true
+        "justMyCode": true,
+        "envFile": "${workspaceFolder}/.env"
       },
     {
       "name": "Python: Debug Tests",
