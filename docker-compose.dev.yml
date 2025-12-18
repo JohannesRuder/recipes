@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: tandoor
+      POSTGRES_USER: tandoor
+      POSTGRES_PASSWORD: tandoor
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    env_file: .env.dev
+    volumes:
+      - .:/app:delegated
+    ports:
+      - "50060:8000"
+    depends_on:
+      - db
+      - frontend
+
+  frontend:
+    image: node:20
+    working_dir: /app
+    volumes:
+      - ./vue3:/app:delegated
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    command: sh -c "npm ci --silent || true && npm run dev"
+
+volumes:
+  postgres_data:
